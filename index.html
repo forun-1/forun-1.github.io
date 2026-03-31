@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 2026 年计划</title>
+  <style>
+    :root {
+      --bg: #f4fbfb;
+      --panel: rgba(255,255,255,0.88);
+      --panel-strong: #ffffff;
+      --text: #18343a;
+      --muted: #6b8a8f;
+      --line: rgba(69, 150, 160, 0.16);
+      --blue: #4f8fe8;
+      --teal: #3db6a3;
+      --teal-dark: #2f8f84;
+      --shadow: 0 14px 36px rgba(32, 103, 118, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(79, 143, 232, 0.18), transparent 28%),
+        radial-gradient(circle at right center, rgba(61, 182, 163, 0.18), transparent 26%),
+        linear-gradient(180deg, #eef9fb 0%, #f8fdfd 100%);
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 18px 36px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(79, 143, 232, 0.94), rgba(61, 182, 163, 0.92));
+      color: white;
+      border-radius: 28px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -70px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      filter: blur(2px);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      line-height: 1.8;
+      font-size: 15px;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .menu {
+      padding: 18px;
+    }
+
+    .menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .menu-head h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0 0 14px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(244,252,252,0.95));
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      box-shadow: 0 8px 24px rgba(33, 94, 106, 0.08);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(33, 94, 106, 0.12);
+      border-color: rgba(79, 143, 232, 0.25);
+    }
+
+    .card.active {
+      border-color: rgba(61, 182, 163, 0.6);
+      background: linear-gradient(180deg, rgba(234, 251, 248, 1), rgba(247, 253, 254, 1));
+    }
+
+    .card-title {
+      font-size: 18px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .editor {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 620px;
+    }
+
+    .editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .editor-title-wrap h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .editor-sub {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .status-box {
+      min-width: 170px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(238, 249, 250, 0.92);
+      border: 1px solid rgba(61, 182, 163, 0.18);
+      color: var(--teal-dark);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+
+    .toolbar-left {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button.action {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform .16s ease, opacity .16s ease;
+    }
+
+    button.action:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: white;
+    }
+
+    .ghost {
+      background: #edf6f8;
+      color: var(--text);
+      border: 1px solid rgba(69, 150, 160, 0.14);
+    }
+
+    textarea {
+      width: 100%;
+      flex: 1;
+      min-height: 420px;
+      resize: vertical;
+      border: 1px solid rgba(69, 150, 160, 0.18);
+      outline: none;
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text);
+      background: var(--panel-strong);
+      box-shadow: inset 0 2px 8px rgba(44, 120, 133, 0.03);
+    }
+
+    textarea:focus {
+      border-color: rgba(79, 143, 232, 0.45);
+      box-shadow: 0 0 0 4px rgba(79, 143, 232, 0.08);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 940px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .editor {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <h1>我的 2026 年计划</h1>
+      <p>
+        这是一个简约的年度计划页面，分为四个主题板块：中医学习、课内成绩、旅游计划、散文家。
+        点击左侧板块即可进入编辑，内容会自动保存在浏览器中，下次打开时仍会保留。
+      </p>
+      <div class="badge"><span class="dot"></span> 蓝绿配色 · 简约风格 · 自动保存</div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel menu">
+        <div class="menu-head">
+          <h2>四个板块</h2>
+        </div>
+        <p class="hint">点开任意板块后，就可以直接写下你的计划、清单、灵感、目标和阶段总结。</p>
+        <div class="cards" id="cards"></div>
+      </aside>
+
+      <main class="panel editor">
+        <div class="editor-top">
+          <div class="editor-title-wrap">
+            <h2 id="sectionTitle">中医学习</h2>
+            <p class="editor-sub" id="sectionDesc"></p>
+          </div>
+          <div class="status-box">
+            <div id="saveState">状态：已读取本地内容</div>
+            <div id="lastSaved">最近保存：尚未编辑</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-left">支持长文本记录，输入时会自动保存。</div>
+          <div class="btns">
+            <button class="action ghost" id="clearBtn">清空当前板块</button>
+            <button class="action primary" id="saveBtn">立即保存</button>
+          </div>
+        </div>
+
+        <textarea id="editor" placeholder="在这里写下你的 2026 年目标、安排与阶段计划……"></textarea>
+        <div class="footer-note">
+          提示：当前版本使用浏览器本地存储（localStorage），所以在同一浏览器、同一设备中重新打开仍会保留内容。若要实现多人共享、跨设备同步，需要增加后端数据库与登录系统。
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'plan_2026_local_forum';
+
+    const sections = [
+      {
+        id: 'tcm',
+        title: '中医学习',
+        desc: '记录中医基础理论、经典阅读、脉诊舌诊、方剂药性与日常学习进度。',
+        placeholder: '例如：\n1. 读完《黄帝内经》某章节\n2. 整理脏腑辨证笔记\n3. 每周背诵 10 个方剂……'
+      },
+      {
+        id: 'grades',
+        title: '课内成绩',
+        desc: '梳理课程目标、考试安排、绩点计划、复习节奏和每月完成情况。',
+        placeholder: '例如：\n1. 某课程目标成绩\n2. 本月复习清单\n3. 期中期末安排\n4. 错题整理……'
+      },
+      {
+        id: 'travel',
+        title: '旅游计划',
+        desc: '写下想去的城市、预算、路线、季节安排、旅行清单和感兴趣的景点。',
+        placeholder: '例如：\n1. 春季：苏州 / 杭州\n2. 预算：\n3. 想看的风景与博物馆\n4. 旅行愿望清单……'
+      },
+      {
+        id: 'writer',
+        title: '散文家',
+        desc: '记录写作灵感、散文题目、阅读摘记、发表目标，以及你想成为的文字风格。',
+        placeholder: '例如：\n1. 每月完成 2 篇散文\n2. 建立个人主题库\n3. 记录日常细节与感受\n4. 喜欢的作家笔法分析……'
+      }
+    ];
+
+    let currentSection = sections[0].id;
+    let saveTimer = null;
+
+    function getData() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '尚未编辑';
+      const d = new Date(ts);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const h = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${y}-${m}-${day} ${h}:${min}`;
+    }
+
+    function renderCards() {
+      const wrap = document.getElementById('cards');
+      wrap.innerHTML = '';
+
+      sections.forEach(section => {
+        const btn = document.createElement('button');
+        btn.className = 'card' + (section.id === currentSection ? ' active' : '');
+        btn.innerHTML = `
+          <div class="card-title">${section.title}</div>
+          <div class="card-desc">${section.desc}</div>
+        `;
+        btn.addEventListener('click', () => switchSection(section.id));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function switchSection(id) {
+      currentSection = id;
+      const data = getData();
+      const section = sections.find(s => s.id === id);
+      document.getElementById('sectionTitle').textContent = section.title;
+      document.getElementById('sectionDesc').textContent = section.desc;
+      document.getElementById('editor').placeholder = section.placeholder;
+      document.getElementById('editor').value = data[id]?.content || '';
+      document.getElementById('saveState').textContent = '状态：已读取本地内容';
+      document.getElementById('lastSaved').textContent = '最近保存：' + formatTime(data[id]?.updatedAt);
+      renderCards();
+    }
+
+    function saveCurrent(showState = true) {
+      const data = getData();
+      const text = document.getElementById('editor').value;
+      data[currentSection] = {
+        content: text,
+        updatedAt: new Date().toISOString()
+      };
+      setData(data);
+      if (showState) {
+        document.getElementById('saveState').textContent = '状态：已自动保存';
+        document.getElementById('lastSaved').textContent = '最近保存：' + formatTime(data[currentSection].updatedAt);
+      }
+    }
+
+    function autoSave() {
+      document.getElementById('saveState').textContent = '状态：正在输入…';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => saveCurrent(true), 450);
+    }
+
+    document.getElementById('editor').addEventListener('input', autoSave);
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      saveCurrent(true);
+      document.getElementById('saveState').textContent = '状态：已手动保存';
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      const ok = confirm('确定清空当前板块的所有内容吗？此操作会立即保存。');
+      if (!ok) return;
+      document.getElementById('editor').value = '';
+      saveCurrent(true);
+      document.getElementById('saveState').textContent = '状态：当前板块已清空';
+    });
+
+    window.addEventListener('beforeunload', () => saveCurrent(false));
+
+    renderCards();
+    switchSection(currentSection);
+  </script>
+</body>
+</html>
